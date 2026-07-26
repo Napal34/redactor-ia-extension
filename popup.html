@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Redactor Profesional</title>
+  <style>
+    body {
+      width: 340px; /* Ancho fijo ideal para extensiones de Chrome */
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 16px;
+      margin: 0;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h3 {
+      margin: 0;
+      color: #0f172a;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .badge {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 12px;
+      text-transform: uppercase;
+    }
+    /* Estilo para el botón de la X */
+    #btnCerrar {
+      background: none;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      color: #64748b;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+      width: auto;
+      box-shadow: none;
+    }
+    #btnCerrar:hover {
+      background-color: #e2e8f0;
+      color: #ef4444;
+    }
+    label {
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      display: block;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    textarea, select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      margin-bottom: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 12px;
+      font-family: inherit;
+      background-color: #ffffff;
+      color: #334155;
+    }
+    textarea {
+      resize: vertical;
+      height: 65px;
+    }
+    select {
+      cursor: pointer;
+    }
+    textarea:focus, select:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+    #btnRedactar {
+      width: 100%;
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      color: white;
+      border: none;
+      padding: 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      box-shadow: 0 2px 4px rgba(79, 70, 229, 0.2);
+    }
+    #btnRedactar:hover {
+      background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%);
+    }
+    #resultado {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      border-radius: 8px;
+      min-height: 60px;
+      font-size: 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      box-sizing: border-box;
+      width: 100%;
+      color: #334155;
+    }
+    .separator {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-left">
+      <h3>Redactor Profesional</h3>
+      <span class="badge">Pro</span>
+    </div>
+    <!-- Botón de la X para cerrar la ventana -->
+    <button id="btnCerrar" title="Cerrar ventana">✕</button>
+  </div>
+
+  <label for="textoOriginal">Texto a mejorar:</label>
+  <textarea id="textoOriginal" placeholder="Escribe aquí tu texto informal..."></textarea>
+  
+  <label for="tipoEstilo">Selecciona el formato:</label>
+  <select id="tipoEstilo">
+    <option value="correo">Correo Formal Corporativo</option>
+    <option value="chat">Mensaje Directo (Slack / Teams)</option>
+    <option value="reporte">Reporte Técnico / Bitácora</option>
+  </select>
+
+  <button id="btnRedactar">Mejorar Texto</button>
+
+  <div class="separator"></div>
+
+  <label for="resultado">Resultado:</label>
+  <div id="resultado">Aquí aparecerá el texto mejorado...</div>
+
+  <!-- IMPORTANTE: El diccionario debe cargarse antes que popup.js -->
+  <script src="diccionario.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
