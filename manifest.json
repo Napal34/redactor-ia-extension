@@ -3,9 +3,14 @@
   "name": "Redactor Profesional con IA",
   "version": "2.0",
   "description": "Transforma textos informales en correos, mensajes y reportes profesionales usando IA.",
+  "background": {
+    "service_worker": "background.js"
+  },
   "permissions": [],
   "host_permissions": [
     "https://generativelanguage.googleapis.com/*"
   ],
-  "action": {}
+  "action": {
+    "default_popup": "popup.html"
+  }
 }
