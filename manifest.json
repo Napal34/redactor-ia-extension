@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Redactor Profesional con IA",
-  "version": "2.0",
+  "version": "2.1",
   "description": "Transforma textos informales en correos, mensajes y reportes profesionales usando IA.",
   "background": {
     "service_worker": "background.js"
